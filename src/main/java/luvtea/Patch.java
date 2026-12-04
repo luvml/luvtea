@@ -24,9 +24,9 @@ final class Patch {
         var el = (Element) dom;
         var tag = element.tagName().toLowerCase();
         attributes(el, element.attributes());
-        Behaviors.apply(el, element.behaviors(), app);
         formState(el, tag, element.attributes());
         content(el, element, tag, doc, pre, app);
+        Behaviors.apply(el, element.behaviors(), app);
     }
 
     private static void attributes(Element el, Map<String, String> want) {
