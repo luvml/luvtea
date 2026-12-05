@@ -19,9 +19,11 @@ public final class DomRenderer {
         render(parent, tree, null);
     }
 
+    /** Then the onmount handlers of the elements this render created or adopted; like a handler they cause one more redraw. */
     static void render(Node parent, Frag_I<?> tree, App app) {
         var nodes = new ArrayList<Node_I<?>>();
         Kids.collect(tree, nodes);
         Morph.children(parent, Kids.items(nodes, false), parent.getOwnerDocument(), false, app);
+        if (Life.runPending() && app != null) app.redraw();
     }
 }

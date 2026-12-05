@@ -3,7 +3,10 @@ package luvtea;
 import org.teavm.jso.JSBody;
 import org.teavm.jso.dom.xml.Node;
 
-/** Every hand-written crossing into JavaScript. Expando fields on elements: __luvh handlers, __luvv last rendered value, __luvp last rendered props. */
+/**
+ * Every hand-written crossing into JavaScript. Expando fields on elements: __luvh handlers, __luvv last rendered value,
+ * __luvp last rendered props, __luvm mounted, __luvu the onunmount handlers.
+ */
 final class Js {
     private Js() {}
 
@@ -49,4 +52,25 @@ final class Js {
 
     @JSBody(params = {"m"}, script = "console.error(m);")
     static native void error(String m);
+
+    @JSBody(params = {"el"}, script = "return !!el.__luvm;")
+    static native boolean mounted(Node el);
+
+    @JSBody(params = {"el"}, script = "el.__luvm = true;")
+    static native void setMounted(Node el);
+
+    @JSBody(params = {"el"}, script = "return !!el.__luvu;")
+    static native boolean hasUnmount(Node el);
+
+    @JSBody(params = {"el", "f"}, script = "el.__luvu = f;")
+    static native void setUnmount(Node el, JsAction f);
+
+    @JSBody(params = {"el"}, script = "var f = el.__luvu; if (f) { el.__luvu = null; f(); }")
+    static native void runUnmount(Node el);
+
+    @JSBody(params = {"n"}, script = "var s = document.querySelector('script[data-island-state=\"' + n + '\"]'); return s ? s.textContent : null;")
+    static native String islandState(String n);
+
+    @JSBody(params = {"n"}, script = "return document.querySelector('[data-island=\"' + n + '\"]');")
+    static native Node islandRoot(String n);
 }

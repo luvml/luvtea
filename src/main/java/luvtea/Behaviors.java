@@ -17,13 +17,16 @@ final class Behaviors {
 
     static void apply(Element el, List<Behavior_I<?>> behaviors, App app) {
         var listeners = new LinkedHashMap<String, List<Listener_I<?>>>();
+        var life = new ArrayList<Lifecycle>();
         for (var b : behaviors) {
             switch (b.behaviorType()) {
+                case Listener_T<?> l when l.listener() instanceof Lifecycle lc -> life.add(lc);
                 case Listener_T<?> l -> listeners.computeIfAbsent(l.listener().event(), k -> new ArrayList<>()).add(l.listener());
                 case Ref_T<?> r -> r.ref().attach(el);
                 case Prop_T<?> p -> prop(el, p.prop());
             }
         }
+        if (!life.isEmpty() || hasUnmount(el)) Life.apply(el, life, app);
         clearHandlers(el);
         for (var entry : listeners.entrySet()) {
             var type = entry.getKey();
@@ -36,7 +39,7 @@ final class Behaviors {
         try {
             for (var l : listeners) l.handle(event);
         } catch (Throwable t) {
-            error("luvtea: an on" + type + " handler failed: " + t);
+            App.report(app, "luvtea: an on" + type + " handler failed: " + t);
         } finally {
             if (app != null) app.redraw();
         }

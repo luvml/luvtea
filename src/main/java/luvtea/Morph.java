@@ -29,7 +29,7 @@ final class Morph {
             }
             i++;
         }
-        while (parent.getChildNodes().getLength() > i) parent.removeChild(parent.getLastChild());
+        while (parent.getChildNodes().getLength() > i) remove(parent, parent.getLastChild());
     }
 
     /**
@@ -43,11 +43,17 @@ final class Morph {
         var found = findKeyed(parent, i + 1, key);
         if (found == null) return current;
         if (nothingWantedBetween(parent, i, found, keyAt)) {
-            while (parent.getChildNodes().item(i) != found) parent.removeChild(parent.getChildNodes().item(i));
+            while (parent.getChildNodes().item(i) != found) remove(parent, parent.getChildNodes().item(i));
         } else {
             parent.insertBefore(found, current);
         }
         return found;
+    }
+
+    /** Out of the DOM, then its onunmount handlers, and those of everything inside it, run. */
+    private static void remove(Node parent, Node child) {
+        parent.removeChild(child);
+        Life.removed(child);
     }
 
     private static boolean nothingWantedBetween(Node parent, int from, Node found, Map<String, Integer> keyAt) {
