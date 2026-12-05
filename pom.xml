@@ -3,7 +3,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>io.github.luvml</groupId>
     <artifactId>luvtea-dom</artifactId>
-    <version>2.6</version>
+    <version>2.7-SNAPSHOT</version>
     <name>luvtea-dom</name>
     <description>luvml on the client side: renders luvml trees straight to the browser DOM under TeaVM, with event handlers, lifecycle (onmount, onunmount) and islands: a view the server renders, brought to life in the browser.</description>
     <url>https://github.com/luvml/luvtea</url>
