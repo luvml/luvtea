@@ -18,7 +18,7 @@ public final class Island {
     public static Frag_I<?> island(String name, String stateJson, Frag_I<?>... content) {
         return frags(
             div(data("island", name)).addContent(content),
-            script(attr("type", "application/json"), data("island-state", name), safe(stateJson)));
+            script(type("application/json"), data("island-state", name), safe(stateJson)));
     }
 
     /** A JSON text cannot end its script element early: every {@code <} is written as its JSON escape. */
