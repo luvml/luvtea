@@ -37,6 +37,12 @@ public class Counter {
 
 For an AI or a first page, [luvtea_guide.md](luvtea_guide.md) is the short version: the imports, lists, forms, canvas, calling JavaScript.
 
+The guide was measured with Claude Haiku, a small model: given only the guide, it wrote 49 of 50 pages right in two runs over 25 tasks (state, events, lists, forms, drawing on a canvas, calling a JavaScript library), and 20 of 20 in two runs over ten more tasks kept back until the end. Each page was compiled, built with TeaVM and checked by clicking and typing in a browser. The tasks, the grader and every answer are in [ai-bias](ai-bias).
+
+## A redraw keeps what other code added
+
+In the source, and part of the next release (the released 2.6 does not have it): a redraw removes only the attributes luvtea wrote itself, and leaves alone an element the view never gave children. So `domProp("disabled", true)` stays, a canvas whose size code set is not cleared, and a widget a JavaScript library builds inside an empty element survives. A page that counted on a redraw to remove an attribute that other code had set, or the children of an element its view renders empty, now keeps them.
+
 ## A view is plain fields and a method
 
 After every handler the view is built again and the DOM is changed to match it. Elements that still match are kept, so focus, caret, scroll and typed text survive; an element's `id` is its key. Anything else that changes state (a timer, a server's answer) goes through `app.update(() -> ...)`: the change, then a redraw. `App.mount(...)` returns that `app`.
