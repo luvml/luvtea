@@ -29,11 +29,11 @@ public class Counter {
 <dependency>
     <groupId>io.github.luvml</groupId>
     <artifactId>luvtea-dom</artifactId>
-    <version>2.6</version>
+    <version>2.7</version>
 </dependency>
 ```
 
-**Requires:** JDK 21+ and TeaVM 0.17. The artifact is called `luvtea-dom` and brings luvml 2.6; declare luvml 2.7 beside it to use the current one.
+**Requires:** JDK 21+ and TeaVM 0.17. The artifact is called `luvtea-dom` and brings luvml 2.8.
 
 For an AI or a first page, [luvtea_guide.md](luvtea_guide.md) is the short version: the imports, lists, forms, canvas, calling JavaScript.
 
@@ -41,7 +41,7 @@ The guide was measured with Claude Haiku, a small model: given only the guide, i
 
 ## A redraw keeps what other code added
 
-In the source, and part of the next release (the released 2.6 does not have it): a redraw removes only the attributes luvtea wrote itself, and leaves alone an element the view never gave children. So `domProp("disabled", true)` stays, a canvas whose size code set is not cleared, and a widget a JavaScript library builds inside an empty element survives. A page that counted on a redraw to remove an attribute that other code had set, or the children of an element its view renders empty, now keeps them.
+From 2.7 (2.6 does not have it): a redraw removes only the attributes luvtea wrote itself, and leaves alone an element the view never gave children. So `domProp("disabled", true)` stays, a canvas whose size code set is not cleared, and a widget a JavaScript library builds inside an empty element survives. A page that counted on a redraw to remove an attribute that other code had set, or the children of an element its view renders empty, now keeps them.
 
 ## A view is plain fields and a method
 
@@ -60,7 +60,7 @@ TeaVM's Maven plugin turns the class with `main` into one JavaScript file. Besid
 </properties>
 
 <dependencies>
-    <dependency><groupId>io.github.luvml</groupId><artifactId>luvtea-dom</artifactId><version>2.6</version></dependency>
+    <dependency><groupId>io.github.luvml</groupId><artifactId>luvtea-dom</artifactId><version>2.7</version></dependency>
     <dependency><groupId>org.teavm</groupId><artifactId>teavm-classlib</artifactId><version>${teavm.version}</version><scope>provided</scope></dependency>
     <dependency><groupId>org.teavm</groupId><artifactId>teavm-jso</artifactId><version>${teavm.version}</version><scope>provided</scope></dependency>
     <dependency><groupId>org.teavm</groupId><artifactId>teavm-jso-apis</artifactId><version>${teavm.version}</version><scope>provided</scope></dependency>
@@ -93,7 +93,7 @@ TeaVM's Maven plugin turns the class with `main` into one JavaScript file. Besid
             <!-- mvn luvtea:dev: edit, save, and the page reloads -->
             <groupId>io.github.luvml</groupId>
             <artifactId>luvtea-maven-plugin</artifactId>
-            <version>2.6</version>
+            <version>2.7</version>
         </plugin>
     </plugins>
 </build>
