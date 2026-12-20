@@ -5,7 +5,7 @@ import org.teavm.jso.dom.xml.Node;
 
 /**
  * Every hand-written crossing into JavaScript. Expando fields on elements: __luvh handlers, __luvv last rendered value,
- * __luvp last rendered props, __luvm mounted, __luvu the onunmount handlers.
+ * __luvp last rendered props, __luvm mounted, __luvu the onunmount handlers, __luva the attribute names luvtea wrote, __luvk set once luvtea has rendered children into it.
  */
 final class Js {
     private Js() {}
@@ -28,6 +28,13 @@ final class Js {
 
     @JSBody(params = {"el", "p", "v"}, script = "var m = el.__luvp || (el.__luvp = {}); if (m[p] !== v) { el[p] = v; m[p] = v; }")
     static native void followProp(Node el, String p, double v);
+
+    /** The attribute names luvtea wrote on this element at its last render, or null when it has not patched it yet. */
+    @JSBody(params = {"el"}, script = "return el.__luva || null;")
+    static native String[] ownAttributes(Node el);
+
+    @JSBody(params = {"el", "names"}, script = "el.__luva = names;")
+    static native void setOwnAttributes(Node el, String[] names);
 
     @JSBody(params = {"el"}, script = "var r = []; for (var i = 0; i < el.attributes.length; i++) r.push(el.attributes[i].name); return r;")
     static native String[] attributeNames(Node el);
@@ -52,6 +59,12 @@ final class Js {
 
     @JSBody(params = {"m"}, script = "console.error(m);")
     static native void error(String m);
+
+    @JSBody(params = {"el"}, script = "return !!el.__luvk;")
+    static native boolean hadKids(Node el);
+
+    @JSBody(params = {"el"}, script = "el.__luvk = true;")
+    static native void setHadKids(Node el);
 
     @JSBody(params = {"el"}, script = "return !!el.__luvm;")
     static native boolean mounted(Node el);

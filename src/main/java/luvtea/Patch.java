@@ -30,8 +30,10 @@ final class Patch {
     }
 
     private static void attributes(Element el, Map<String, String> want) {
-        for (var name : attributeNames(el)) if (!want.containsKey(name)) el.removeAttribute(name);
+        var mine = ownAttributes(el);
+        for (var name : mine != null ? mine : attributeNames(el)) if (!want.containsKey(name)) el.removeAttribute(name);
         for (var a : want.entrySet()) if (!a.getValue().equals(el.getAttribute(a.getKey()))) el.setAttribute(a.getKey(), a.getValue());
+        setOwnAttributes(el, want.keySet().toArray(new String[0]));
     }
 
     private static void formState(Element el, String tag, Map<String, String> want) {
@@ -58,7 +60,10 @@ final class Patch {
             }
             case ContainerElement_T c -> {
                 var childPre = pre || tag.equals("pre");
-                Morph.children(el, Kids.items((List<? extends Node_I<?>>) (List) c.containerElement().childNodes(), childPre), doc, childPre, app);
+                var kids = Kids.items((List<? extends Node_I<?>>) (List) c.containerElement().childNodes(), childPre);
+                if (kids.isEmpty() && !hadKids(el)) return;
+                if (!kids.isEmpty()) setHadKids(el);
+                Morph.children(el, kids, doc, childPre, app);
             }
         }
     }
