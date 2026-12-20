@@ -35,6 +35,8 @@ public class Counter {
 
 **Requires:** JDK 21+ and TeaVM 0.17. The artifact is called `luvtea-dom` and brings luvml 2.6; declare luvml 2.7 beside it to use the current one.
 
+For an AI or a first page, [luvtea_guide.md](luvtea_guide.md) is the short version: the imports, lists, forms, canvas, calling JavaScript.
+
 ## A view is plain fields and a method
 
 After every handler the view is built again and the DOM is changed to match it. Elements that still match are kept, so focus, caret, scroll and typed text survive; an element's `id` is its key. Anything else that changes state (a timer, a server's answer) goes through `app.update(() -> ...)`: the change, then a redraw. `App.mount(...)` returns that `app`.
