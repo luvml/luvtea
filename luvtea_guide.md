@@ -39,7 +39,7 @@ public class Counter {
 
 ## Lists and several children
 
-A loop builds the children into `frags()`, which goes into the element like any other child. The class `Frags` is not imported (only its static methods are): write `frags()`, not `Frags.frags()`. `ul(id("l"), list)` with a `java.util.List` does not compile; `ul(id("l"), frags(list))` and `ul(id("l"), rows)` do.
+A loop builds the children into `frags()`, which goes into the element like any other child. The class `Frags` is not imported (only its static methods are): write `frags()`, not `Frags.frags()`. From luvml 2.8, `ul(id("l"), list)` with any `java.util.List` (or other `Iterable`) of fragments compiles: one attribute or child first, then the collection. A list alone must be a `List<Frag_I<?>>`; for any other list write `ul(frags(list))`. `ul(id("l"), rows)` with `rows` from `frags()` works too.
 
 ```java
 Frag_I<?> view() {
