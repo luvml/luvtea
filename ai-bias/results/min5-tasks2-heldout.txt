@@ -1,0 +1,5 @@
+== min5-tasks2.txt: 6 of 10
+27 WRONG  FAIL no element #h1  PAGE ERRORS (browser error text omitted)
+30 WRONG  FAIL no element #pick  PAGE ERRORS (browser error text omitted)
+31 COMPILE  line 19: incompatible types: int cannot be converted to java.lang.String   Drawing from a number
+34 COMPILE  line 37: no suitable method found for ul(luvml.HtmlAttribute,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object,java.lang.Object)     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A grouped list

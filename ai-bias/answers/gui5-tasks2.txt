@@ -1,0 +1,188 @@
+== 26
+static App app;
+int n;
+int timer;
+boolean running;
+Frag_I<?> view() {
+    return div(
+        p(id("t"), "" + n),
+        button(id("sw"), onclick(() -> {
+            if (running) {
+                Window.current().clearInterval(timer);
+                running = false;
+            } else {
+                timer = Window.current().setInterval(() -> app.update(() -> n++), 100);
+                running = true;
+            }
+        }), running ? "Stop" : "Start"));
+}
+public static void main(String[] args) {
+    app = App.mount(Window.current().getDocument().getElementById("app"), new T26()::view);
+}
+== 27
+int sel;
+Frag_I<?> view() {
+    return div(
+        button(id("h1"), onclick(() -> sel = sel == 1 ? 0 : 1), "Section 1"),
+        if_(sel == 1, () -> p(id("b1"), "Body 1")),
+        button(id("h2"), onclick(() -> sel = sel == 2 ? 0 : 2), "Section 2"),
+        if_(sel == 2, () -> p(id("b2"), "Body 2")),
+        button(id("h3"), onclick(() -> sel = sel == 3 ? 0 : 3), "Section 3"),
+        if_(sel == 3, () -> p(id("b3"), "Body 3")));
+}
+public static void main(String[] args) {
+    App.mount(Window.current().getDocument().getElementById("app"), new T27()::view);
+}
+== 28
+int sel;
+Frag_I<?> view() {
+    return div(
+        button(id("ta"), if_(sel == 0, () -> class_("active")), onclick(() -> sel = 0), "A"),
+        button(id("tb"), if_(sel == 1, () -> class_("active")), onclick(() -> sel = 1), "B"),
+        div(id("panel"), sel == 0 ? "Tab A" : "Tab B"));
+}
+public static void main(String[] args) {
+    App.mount(Window.current().getDocument().getElementById("app"), new T28()::view);
+}
+== 29
+int v = 5;
+Frag_I<?> view() {
+    return div(
+        button(id("minus"), if_(v == 0, () -> disabled()), onclick(() -> { if (v > 0) v--; }), "-"),
+        p(id("v"), "" + v),
+        button(id("plus"), if_(v == 10, () -> disabled()), onclick(() -> { if (v < 10) v++; }), "+"));
+}
+public static void main(String[] args) {
+    App.mount(Window.current().getDocument().getElementById("app"), new T29()::view);
+}
+== 30
+String co = "Fr";
+String ci = "Paris";
+Frag_I<?> view() {
+    boolean fr = co.equals("Fr");
+    String c1 = fr ? "Paris" : "Berlin";
+    String c2 = fr ? "Lyon" : "Bonn";
+    return div(
+        select(id("co"), onchange(e -> { co = e.value(); ci = co.equals("Fr") ? "Paris" : "Berlin"; }),
+            option(value("Fr"), if_(fr, () -> selected()), "Fr"),
+            option(value("De"), if_(!fr, () -> selected()), "De")),
+        select(id("ci"), onchange(e -> ci = e.value()),
+            option(value(c1), if_(ci.equals(c1), () -> selected()), c1),
+            option(value(c2), if_(ci.equals(c2), () -> selected()), c2)),
+        p(id("pick"), ci + ", " + co));
+}
+public static void main(String[] args) {
+    App.mount(Window.current().getDocument().getElementById("app"), new T30()::view);
+}
+== 31
+import luvml.Ref;
+import org.teavm.jso.canvas.CanvasRenderingContext2D;
+Ref<HTMLCanvasElement> cv = new Ref<>();
+String w = "";
+String note = "";
+int num() {
+    try {
+        return Integer.parseInt(w.trim());
+    } catch (NumberFormatException ex) {
+        return 0;
+    }
+}
+Frag_I<?> view() {
+    return div(
+        canvas(id("cv"), ref(cv), width("120"), height("60")),
+        input(id("w"), value(w), oninput(e -> w = e.value())),
+        button(id("paint"), onclick(() -> {
+            var c = (CanvasRenderingContext2D) cv.get().getContext("2d");
+            c.setFillStyle("blue");
+            c.fillRect(0, 0, num(), 10);
+        }), "Paint"),
+        input(id("note"), value(note), oninput(e -> note = e.value())),
+        p(id("echo"), note));
+}
+public static void main(String[] args) {
+    App.mount(Window.current().getDocument().getElementById("app"), new T31()::view);
+}
+== 32
+@JSBody(params = {"k"}, script = "return store.get(k);") static native String lookup(String k);
+String k = "";
+String val;
+Frag_I<?> view() {
+    return div(
+        input(id("k"), value(k), oninput(e -> k = e.value())),
+        button(id("load"), onclick(() -> val = lookup(k)), "Load"),
+        p(id("val"), "Value: " + (val == null ? "none" : val)));
+}
+public static void main(String[] args) {
+    App.mount(Window.current().getDocument().getElementById("app"), new T32()::view);
+}
+== 33
+import luvml.Ref;
+@JSBody(params = {"p"}, script = "return new Meter(p);") static native JSObject newMeter(HTMLElement p);
+@JSBody(params = {"m", "n"}, script = "m.setLevel(n);") static native void setLevel(JSObject m, int n);
+@JSBody(params = {"m"}, script = "m.destroy();") static native void destroy(JSObject m);
+boolean on;
+JSObject meter;
+Ref<HTMLElement> box = new Ref<>();
+Frag_I<?> view() {
+    return div(
+        input(id("show"), typeCheckbox(), if_(on, () -> checked()), onchange(e -> {
+            on = e.checked();
+            if (on) {
+                meter = newMeter(box.get());
+                setLevel(meter, 50);
+            } else {
+                destroy(meter);
+                meter = null;
+            }
+        })),
+        div(id("mbox"), ref(box)));
+}
+public static void main(String[] args) {
+    App.mount(Window.current().getDocument().getElementById("app"), new T33()::view);
+}
+== 34
+String cat = "all";
+Frag_I<?> item(String name, String c) {
+    return if_(cat.equals("all") || cat.equals(c), () -> li(id("item-" + name), name));
+}
+Frag_I<?> view() {
+    int n = cat.equals("all") ? 5 : cat.equals("fruit") ? 3 : 2;
+    return div(
+        select(id("cat"), onchange(e -> cat = e.value()),
+            option(value("all"), if_(cat.equals("all"), () -> selected()), "all"),
+            option(value("fruit"), if_(cat.equals("fruit"), () -> selected()), "fruit"),
+            option(value("veg"), if_(cat.equals("veg"), () -> selected()), "veg")),
+        ul(id("l"),
+            item("apple", "fruit"), item("pear", "fruit"), item("leek", "veg"),
+            item("kale", "veg"), item("plum", "fruit")),
+        p(id("count"), n + " items"));
+}
+public static void main(String[] args) {
+    App.mount(Window.current().getDocument().getElementById("app"), new T34()::view);
+}
+== 35
+static App app;
+int c = 3;
+int timer;
+boolean running;
+void tick() {
+    if (c > 0) c--;
+    if (c == 0) {
+        running = false;
+        Window.current().clearInterval(timer);
+    }
+}
+Frag_I<?> view() {
+    return div(
+        p(id("c"), c == 0 ? "Done" : "" + c),
+        button(id("go"), onclick(() -> {
+            if (!running) {
+                if (c == 0) c = 3;
+                running = true;
+                timer = Window.current().setInterval(() -> app.update(() -> tick()), 100);
+            }
+        }), "Go"));
+}
+public static void main(String[] args) {
+    app = App.mount(Window.current().getDocument().getElementById("app"), new T35()::view);
+}

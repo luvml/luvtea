@@ -1,0 +1,9 @@
+== min1-tasks.txt: 17 of 25
+06 COMPILE  line 25: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A log
+11 COMPILE  line 25: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A to-do list
+12 COMPILE  line 23: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A filtered list
+13 COMPILE  line 23: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A sorted list
+15 COMPILE  line 24: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A reorderable list
+20 COMPILE  line 19: incompatible types: int cannot be converted to java.lang.String   Drawing
+21 COMPILE  line 24: incompatible types: int cannot be converted to java.lang.String   Dots on a canvas
+25 WRONG  FAIL expected "3/10" got ""   A JavaScript class

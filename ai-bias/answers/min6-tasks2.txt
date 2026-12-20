@@ -1,0 +1,165 @@
+== 26
+import org.teavm.jso.JSFunctor;
+@JSFunctor interface Tick extends JSObject { void run(); }
+@JSBody(params = {"f", "ms"}, script = "return setInterval(f, ms);")
+static native int every(Tick f, int ms);
+@JSBody(params = {"h"}, script = "clearInterval(h);")
+static native void halt(int h);
+static void show(String id, String s) { Window.current().getDocument().getElementById(id).setTextContent(s); }
+int n;
+boolean running;
+int timer;
+void toggle() {
+    if (running) { halt(timer); running = false; }
+    else {
+        running = true;
+        timer = every(() -> { n++; show("t", "" + n); }, 100);
+    }
+}
+Frag_I<?> view() {
+    return div(p(id("t"), "" + n), button(id("sw"), onclick(() -> toggle()), running ? "Stop" : "Start"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T26()::view); }
+== 27
+int open;
+void pick(int k) { open = open == k ? 0 : k; }
+Frag_I<?> body(int k) { return open == k ? p(id("b" + k), "Body " + k) : span(); }
+Frag_I<?> view() {
+    return div(
+        button(id("h1"), onclick(() -> pick(1)), "Section 1"), body(1),
+        button(id("h2"), onclick(() -> pick(2)), "Section 2"), body(2),
+        button(id("h3"), onclick(() -> pick(3)), "Section 3"), body(3));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T27()::view); }
+== 28
+boolean b;
+Frag_I<?> view() {
+    return div(
+        button(id("ta"), class_(b ? "" : "active"), onclick(() -> b = false), "Tab A"),
+        button(id("tb"), class_(b ? "active" : ""), onclick(() -> b = true), "Tab B"),
+        div(id("panel"), b ? "Tab B" : "Tab A"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T28()::view); }
+== 29
+int v = 5;
+Frag_I<?> view() {
+    return div(
+        p(id("v"), "" + v),
+        button(id("plus"), disabled(v >= 10), onclick(() -> v++), "+"),
+        button(id("minus"), disabled(v <= 0), onclick(() -> v--), "-"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T29()::view); }
+== 30
+static String[] cities(String c) { return c.equals("Fr") ? new String[] {"Paris", "Lyon"} : new String[] {"Berlin", "Bonn"}; }
+static String val(String id) { return ((HTMLSelectElement) Window.current().getDocument().getElementById(id)).getValue(); }
+String co = "Fr";
+String ci = "Paris";
+Frag_I<?> view() {
+    String[] cs = cities(co);
+    return div(
+        select(id("co"), onchange(() -> { co = val("co"); ci = cities(co)[0]; }),
+            option(value("Fr"), selected(co.equals("Fr")), "Fr"),
+            option(value("De"), selected(co.equals("De")), "De")),
+        select(id("ci"), onchange(() -> ci = val("ci")),
+            option(value(cs[0]), selected(ci.equals(cs[0])), cs[0]),
+            option(value(cs[1]), selected(ci.equals(cs[1])), cs[1])),
+        p(id("pick"), ci + ", " + co));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T30()::view); }
+== 31
+import org.teavm.jso.canvas.CanvasRenderingContext2D;
+static String val(String id) { return ((HTMLInputElement) Window.current().getDocument().getElementById(id)).getValue(); }
+String note = "";
+void paint() {
+    int w = Integer.parseInt(val("w").trim());
+    HTMLCanvasElement cv = (HTMLCanvasElement) Window.current().getDocument().getElementById("cv");
+    CanvasRenderingContext2D ctx = (CanvasRenderingContext2D) cv.getContext("2d");
+    ctx.setFillStyle("blue");
+    ctx.fillRect(0, 0, w, 10);
+}
+Frag_I<?> view() {
+    return div(
+        canvas(id("cv"), width("120"), height("60")),
+        input(id("w")),
+        button(id("paint"), onclick(() -> paint()), "Paint"),
+        input(id("note"), oninput(() -> note = val("note"))),
+        p(id("echo"), note));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T31()::view); }
+== 32
+@JSBody(params = {"k"}, script = "return store.get(k);")
+static native String lookup(String k);
+static String val(String id) { return ((HTMLInputElement) Window.current().getDocument().getElementById(id)).getValue(); }
+String got;
+Frag_I<?> view() {
+    return div(
+        input(id("k")),
+        button(id("load"), onclick(() -> got = lookup(val("k"))), "Load"),
+        p(id("val"), "Value: " + (got == null ? "none" : got)));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T32()::view); }
+== 33
+interface MeterJS extends JSObject { void setLevel(int n); void destroy(); }
+@JSBody(params = {"p"}, script = "return new Meter(p);")
+static native MeterJS newMeter(HTMLElement p);
+static HTMLElement box() { return Window.current().getDocument().getElementById("mbox"); }
+boolean shown;
+MeterJS meter;
+void toggle() {
+    shown = !shown;
+    if (shown) { meter = newMeter(box()); meter.setLevel(50); }
+    else { meter.destroy(); meter = null; }
+}
+Frag_I<?> view() {
+    return div(
+        input(id("show"), type_("checkbox"), checked(shown), onchange(() -> toggle())),
+        div(id("mbox")));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T33()::view); }
+== 34
+static final String[] NAMES = {"apple", "pear", "leek", "kale", "plum"};
+static final String[] KINDS = {"fruit", "fruit", "veg", "veg", "fruit"};
+static String val(String id) { return ((HTMLSelectElement) Window.current().getDocument().getElementById(id)).getValue(); }
+String cat = "all";
+boolean shownAt(int i) { return cat.equals("all") || cat.equals(KINDS[i]); }
+Frag_I<?> item(int i) { return shownAt(i) ? li(NAMES[i]) : span(); }
+int count() {
+    int n = 0;
+    for (int i = 0; i < NAMES.length; i++) if (shownAt(i)) n++;
+    return n;
+}
+Frag_I<?> view() {
+    return div(
+        select(id("cat"), onchange(() -> cat = val("cat")),
+            option(value("all"), selected(cat.equals("all")), "all"),
+            option(value("fruit"), selected(cat.equals("fruit")), "fruit"),
+            option(value("veg"), selected(cat.equals("veg")), "veg")),
+        ul(id("l"), item(0), item(1), item(2), item(3), item(4)),
+        p(id("count"), count() + " items"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T34()::view); }
+== 35
+import org.teavm.jso.JSFunctor;
+@JSFunctor interface Tick extends JSObject { void run(); }
+@JSBody(params = {"f", "ms"}, script = "return setInterval(f, ms);")
+static native int every(Tick f, int ms);
+@JSBody(params = {"h"}, script = "clearInterval(h);")
+static native void halt(int h);
+static void show(String id, String s) { Window.current().getDocument().getElementById(id).setTextContent(s); }
+int c = 3;
+boolean running;
+int timer;
+void go() {
+    if (running) return;
+    running = true;
+    c = 3;
+    timer = every(() -> {
+        c--;
+        if (c == 0) { halt(timer); running = false; show("c", "Done"); }
+        else show("c", "" + c);
+    }, 100);
+}
+Frag_I<?> view() {
+    return div(p(id("c"), c == 0 ? "Done" : "" + c), button(id("go"), onclick(() -> go()), "Go"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T35()::view); }

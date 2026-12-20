@@ -1,0 +1,43 @@
+== min1-tasks.txt: 17 of 25
+06 COMPILE  line 25: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A log
+11 COMPILE  line 25: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A to-do list
+12 COMPILE  line 23: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A filtered list
+13 COMPILE  line 23: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A sorted list
+15 COMPILE  line 24: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvx.Frag_I<?>>)   A reorderable list
+20 COMPILE  line 19: incompatible types: int cannot be converted to java.lang.String   Drawing
+21 COMPILE  line 24: incompatible types: int cannot be converted to java.lang.String   Dots on a canvas
+25 WRONG  FAIL expected "3/10" got ""   A JavaScript class
+== min2-tasks.txt: 19 of 25
+06 COMPILE  line 28: cannot find symbol   A log
+11 COMPILE  line 24: cannot find symbol   A to-do list
+12 COMPILE  line 26: cannot find symbol   A filtered list
+13 COMPILE  line 24: cannot find symbol   A sorted list
+15 COMPILE  line 19: cannot find symbol   A reorderable list
+25 WRONG  FAIL expected "3/10" got ""   A JavaScript class
+== gui1-tasks.txt: 17 of 25
+06 COMPILE  line 30: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A log
+11 COMPILE  line 26: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A to-do list
+12 COMPILE  line 19: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A filtered list
+13 COMPILE  line 24: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A sorted list
+15 COMPILE  line 17: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A reorderable list
+16 WRONG  FAIL enabled without password   A login form
+21 COMPILE  line 22: incompatible types: java.lang.Object cannot be converted to org.teavm.jso.JSObject   Dots on a canvas
+25 COMPILE  line 16: cannot find symbol   A JavaScript class
+== gui2-tasks.txt: 18 of 25
+06 COMPILE  line 25: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A log
+11 COMPILE  line 25: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A to-do list
+12 COMPILE  line 20: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A filtered list
+13 COMPILE  line 22: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A sorted list
+15 COMPILE  line 17: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A reorderable list
+16 WRONG  FAIL enabled without password   A login form
+25 WRONG  FAIL expected "0/10" got ""   A JavaScript class
+== per task (. right, C compile, B build, W wrong, M missing)
+06 C C C C   A log
+11 C C C C   A to-do list
+12 C C C C   A filtered list
+13 C C C C   A sorted list
+15 C C C C   A reorderable list
+16 . . W W   A login form
+20 C . . .   Drawing
+21 C . C .   Dots on a canvas
+25 W W C W   A JavaScript class

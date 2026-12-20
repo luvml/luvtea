@@ -1,0 +1,2 @@
+== gui4-tasks.txt: 24 of 25
+21 COMPILE  line 25: incompatible types: java.lang.Object cannot be converted to org.teavm.jso.JSObject   Dots on a canvas

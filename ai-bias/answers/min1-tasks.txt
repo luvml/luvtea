@@ -1,0 +1,360 @@
+== 01
+int n;
+Frag_I<?> view() {
+    return div(p(id("n"), "Count: " + n),
+        button(id("inc"), onclick(() -> n++), "+"),
+        button(id("dec"), onclick(() -> n--), "-"),
+        button(id("reset"), onclick(() -> n = 0), "reset"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T01()::view); }
+
+== 02
+boolean on;
+Frag_I<?> view() {
+    return div(p(id("s"), on ? "on" : "off"),
+        button(id("t"), onclick(() -> on = !on), "toggle"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T02()::view); }
+
+== 03
+String name = "";
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    return div(input(id("name"), type("text"), value(name), oninput(() -> name = jsVal("name"))),
+        p(id("hello"), "Hello, " + (name.isEmpty() ? "stranger" : name) + "!"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T03()::view); }
+
+== 04
+int a, b;
+Frag_I<?> view() {
+    return div(button(id("a"), onclick(() -> a++), "+1"),
+        button(id("b"), onclick(() -> b++), "+1"),
+        p(id("sum"), String.valueOf(a + b)));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T04()::view); }
+
+== 05
+String text = "";
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    int n = text.length();
+    return div(textarea(id("t"), value(text), oninput(() -> text = jsVal("t"))),
+        n > 100 ? p(id("len"), class_("over"), n + " / 100") : p(id("len"), n + " / 100"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T05()::view); }
+
+== 06
+String draft = "";
+List<String> items = new ArrayList<>();
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+@JSBody(script = "return window.event != null && window.event.key === 'Enter';")
+static native boolean enterPressed();
+Frag_I<?> view() {
+    List<Frag_I<?>> rows = new ArrayList<>();
+    for (String s : items) rows.add(li(s));
+    return div(input(id("in"), type("text"), value(draft),
+            oninput(() -> draft = jsVal("in")),
+            onkeydown(() -> { if (enterPressed()) { items.add(jsVal("in")); draft = ""; } })),
+        ul(id("log"), rows));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T06()::view); }
+
+== 07
+boolean c;
+Frag_I<?> view() {
+    return div(input(id("c"), type("checkbox"), checked(c), onclick(() -> c = !c)),
+        p(id("s"), c ? "checked" : "unchecked"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T07()::view); }
+
+== 08
+String sel = "a";
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    return div(select(id("sel"), onchange(() -> sel = jsVal("sel")),
+            option(value("a"), selected(sel.equals("a")), "a"),
+            option(value("b"), selected(sel.equals("b")), "b"),
+            option(value("c"), selected(sel.equals("c")), "c")),
+        p(id("v"), sel));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T08()::view); }
+
+== 09
+boolean inside;
+Frag_I<?> view() {
+    return div(div(id("box"), onmouseenter(() -> inside = true), onmouseleave(() -> inside = false), "Hover me"),
+        p(id("state"), inside ? "in" : "out"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T09()::view); }
+
+== 10
+int tick;
+@JSBody(params = {"id", "t"}, script = "document.getElementById(id).textContent = t;")
+static native void setText(String id, String t);
+Frag_I<?> view() {
+    return p(id("tick"), String.valueOf(tick));
+}
+public static void main(String[] args) {
+    T10 t = new T10();
+    App.mount(Window.current().getDocument().getElementById("app"), t::view);
+    Window.current().setInterval(() -> { t.tick++; setText("tick", String.valueOf(t.tick)); }, 100);
+}
+
+== 11
+String draft = "";
+List<String> items = new ArrayList<>();
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    List<Frag_I<?>> rows = new ArrayList<>();
+    for (int i = 0; i < items.size(); i++) {
+        final int k = i;
+        rows.add(li(span(items.get(i)), button(class_("del"), onclick(() -> items.remove(k)), "x")));
+    }
+    return div(input(id("new"), type("text"), value(draft), oninput(() -> draft = jsVal("new"))),
+        button(id("add"), onclick(() -> { items.add(draft); draft = ""; }), "add"),
+        ul(id("items"), rows));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T11()::view); }
+
+== 12
+static final String[] FRUITS = {"Apple", "Banana", "Cherry", "Grape"};
+String filter = "";
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    List<Frag_I<?>> rows = new ArrayList<>();
+    for (String f : FRUITS) {
+        if (f.toLowerCase().contains(filter.toLowerCase())) rows.add(li(f));
+    }
+    return div(input(id("filter"), type("text"), value(filter), oninput(() -> filter = jsVal("filter"))),
+        ul(id("l"), rows));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T12()::view); }
+
+== 13
+List<Integer> base = Arrays.asList(5, 3, 9, 1);
+int clicks;
+Frag_I<?> view() {
+    List<Integer> v = new ArrayList<>(base);
+    if (clicks > 0) {
+        Comparator<Integer> cmp = clicks % 2 == 1 ? Comparator.naturalOrder() : Comparator.reverseOrder();
+        v.sort(cmp);
+    }
+    List<Frag_I<?>> rows = new ArrayList<>();
+    for (Integer x : v) rows.add(li(String.valueOf(x)));
+    return div(ul(id("l"), rows),
+        button(id("sort"), onclick(() -> clicks++), "sort"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T13()::view); }
+
+== 14
+Frag_I<?> view() {
+    return table(id("t"),
+        thead(tr(th("Name"), th("Age"))),
+        tbody(tr(td("Ann"), td("30"))),
+        tbody(tr(td("Bob"), td("25"))),
+        tbody(tr(td("Total"), td("55"))));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T14()::view); }
+
+== 15
+List<String> order = new ArrayList<>(Arrays.asList("i1", "i2", "i3"));
+Map<String, String> typed = new HashMap<>();
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    List<Frag_I<?>> rows = new ArrayList<>();
+    for (String key : order) {
+        final String k = key;
+        rows.add(li(input(id(k), type("text"), value(typed.getOrDefault(k, "")),
+            oninput(() -> typed.put(k, jsVal(k))))));
+    }
+    return div(ul(id("l"), rows),
+        button(id("rev"), onclick(() -> Collections.reverse(order)), "reverse"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T15()::view); }
+
+== 16
+String email = "", pw = "";
+String welcome;
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    boolean ok = email.contains("@") && pw.length() >= 6;
+    List<Frag_I<?>> kids = new ArrayList<>();
+    kids.add(input(id("email"), type("text"), value(email), oninput(() -> email = jsVal("email"))));
+    kids.add(input(id("pw"), type("text"), value(pw), oninput(() -> pw = jsVal("pw"))));
+    kids.add(button(id("go"), disabled(!ok), onclick(() -> welcome = email), "Log in"));
+    if (welcome != null) kids.add(p(id("msg"), "Welcome, " + welcome));
+    return div(kids);
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T16()::view); }
+
+== 17
+String q = "";
+String result;
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+@JSBody(script = "window.event.preventDefault();")
+static native void preventSubmit();
+Frag_I<?> view() {
+    Frag_I<?> f = form(id("f"),
+        onsubmit(() -> { preventSubmit(); result = jsVal("q"); }),
+        input(id("q"), type("text"), value(q), oninput(() -> q = jsVal("q"))),
+        button(id("sub"), type("submit"), "Search"));
+    if (result != null) return div(f, p(id("r"), "Searched: " + result));
+    return f;
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T17()::view); }
+
+== 18
+String size = "m";
+Frag_I<?> view() {
+    return div(
+        input(id("rs"), type("radio"), name("size"), value("s"), checked(size.equals("s")), onclick(() -> size = "s")),
+        input(id("rm"), type("radio"), name("size"), value("m"), checked(size.equals("m")), onclick(() -> size = "m")),
+        input(id("rl"), type("radio"), name("size"), value("l"), checked(size.equals("l")), onclick(() -> size = "l")),
+        p(id("sz"), size));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T18()::view); }
+
+== 19
+int step = 1;
+boolean done;
+String name = "", age = "";
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    if (done) return p(id("summary"), name + ", " + age);
+    if (step == 1) {
+        return div(input(id("name"), type("text"), value(name), oninput(() -> name = jsVal("name"))),
+            button(id("next"), onclick(() -> step = 2), "Next"));
+    }
+    return div(input(id("age"), type("text"), value(age), oninput(() -> age = jsVal("age"))),
+        button(id("finish"), onclick(() -> done = true), "Finish"));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T19()::view); }
+
+== 20
+boolean drawn;
+int clicks;
+@JSBody(script = "setTimeout(function () { var g = document.getElementById('cv').getContext('2d'); g.fillStyle = 'red'; g.fillRect(10, 10, 20, 20); }, 0);")
+static native void drawSquare();
+Frag_I<?> view() {
+    if (drawn) drawSquare();
+    return div(canvas(id("cv"), width(100), height(100)),
+        button(id("draw"), onclick(() -> drawn = true), "draw"),
+        button(id("inc"), onclick(() -> clicks++), "inc"),
+        p(id("n"), "Clicks: " + clicks));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T20()::view); }
+
+== 21
+List<int[]> dots = new ArrayList<>();
+@JSBody(params = {"s"}, script = "setTimeout(function () { var g = document.getElementById('cv').getContext('2d'); g.fillStyle = 'black'; s.split(';').forEach(function (p) { if (p.length) { var q = p.split(','); g.fillRect(+q[0] - 3, +q[1] - 3, 6, 6); } }); }, 0);")
+static native void paint(String s);
+@JSBody(params = {"id"}, script = "return Math.round(window.event.clientX - document.getElementById(id).getBoundingClientRect().left);")
+static native int mx(String id);
+@JSBody(params = {"id"}, script = "return Math.round(window.event.clientY - document.getElementById(id).getBoundingClientRect().top);")
+static native int my(String id);
+Frag_I<?> view() {
+    StringBuilder sb = new StringBuilder();
+    for (int[] d : dots) sb.append(d[0]).append(',').append(d[1]).append(';');
+    paint(sb.toString());
+    return div(canvas(id("cv"), width(200), height(100),
+            onclick(() -> dots.add(new int[] { mx("cv"), my("cv") }))),
+        p(id("n"), "Dots: " + dots.size()));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T21()::view); }
+
+== 22
+String a = "", b = "";
+String res;
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+@JSBody(params = {"x", "y"}, script = "return String(mathlib.add(Number(x), Number(y)));")
+static native String add(String x, String y);
+Frag_I<?> view() {
+    return div(input(id("a"), type("number"), value(a), oninput(() -> a = jsVal("a"))),
+        input(id("b"), type("number"), value(b), oninput(() -> b = jsVal("b"))),
+        button(id("calc"), onclick(() -> res = add(a, b)), "calc"),
+        p(id("r"), "Result: " + (res == null ? "" : res)));
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T22()::view); }
+
+== 23
+String nums = "";
+String out;
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+@JSBody(params = {"s"}, script = "var xs = s.split(',').map(function (t) { return Number(t); }); var r = mathlib.stats(xs); return [r.min, r.max, r.mean].join('|');")
+static native String stats(String s);
+Frag_I<?> view() {
+    List<Frag_I<?>> kids = new ArrayList<>();
+    kids.add(input(id("nums"), type("text"), value(nums), oninput(() -> nums = jsVal("nums"))));
+    kids.add(button(id("go"), onclick(() -> out = stats(nums)), "go"));
+    if (out != null) {
+        String[] r = out.split("\\|");
+        kids.add(p(id("min"), "Min: " + r[0]));
+        kids.add(p(id("max"), "Max: " + r[1]));
+        kids.add(p(id("mean"), "Mean: " + r[2]));
+    }
+    return div(kids);
+}
+public static void main(String[] args) { App.mount(Window.current().getDocument().getElementById("app"), new T23()::view); }
+
+== 24
+import org.teavm.jso.JSFunctor;
+String k = "", v = "", last = "";
+int cnt;
+@JSFunctor
+interface Change extends JSObject {
+    void changed(String key, String value);
+}
+@JSBody(params = {"f"}, script = "store.onChange(f);")
+static native void onChange(Change f);
+@JSBody(params = {"k", "v"}, script = "store.set(k, v);")
+static native void storeSet(String k, String v);
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+Frag_I<?> view() {
+    return div(input(id("k"), type("text"), value(k), oninput(() -> k = jsVal("k"))),
+        input(id("v"), type("text"), value(v), oninput(() -> v = jsVal("v"))),
+        button(id("put"), onclick(() -> storeSet(k, v)), "put"),
+        p(id("last"), last),
+        p(id("cnt"), "Changes: " + cnt));
+}
+public static void main(String[] args) {
+    T24 t = new T24();
+    App.mount(Window.current().getDocument().getElementById("app"), t::view);
+    onChange((key, val) -> { t.last = key + "=" + val; t.cnt++; });
+}
+
+== 25
+static JSObject gauge;
+int clicks;
+String rv = "0";
+@JSBody(params = {"id"}, script = "return document.getElementById(id).value;")
+static native String jsVal(String id);
+@JSBody(params = {"el", "max"}, script = "return new Gauge(el, max);")
+static native JSObject makeGauge(HTMLElement el, int max);
+@JSBody(params = {"g", "v"}, script = "g.set(v);")
+static native void gaugeSet(JSObject g, int v);
+Frag_I<?> view() {
+    return div(div(id("g")),
+        input(id("r"), type("range"), min("0"), max("10"), value(rv),
+            oninput(() -> { rv = jsVal("r"); gaugeSet(gauge, Integer.parseInt(rv)); })),
+        button(id("inc"), onclick(() -> clicks++), "inc"),
+        p(id("n"), "Clicks: " + clicks));
+}
+public static void main(String[] args) {
+    T25 t = new T25();
+    App.mount(Window.current().getDocument().getElementById("app"), t::view);
+    gauge = makeGauge(Window.current().getDocument().getElementById("g"), 10);
+}

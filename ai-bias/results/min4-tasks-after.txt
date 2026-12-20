@@ -1,0 +1,6 @@
+== min4-tasks.txt: 20 of 25
+06 COMPILE  line 28: cannot find symbol   symbol:   variable Frags   A log
+11 COMPILE  line 25: cannot find symbol   symbol:   variable Frags   A to-do list
+12 COMPILE  line 26: cannot find symbol   symbol:   variable Frags   A filtered list
+13 COMPILE  line 17: cannot find symbol   symbol:   variable Frags   A sorted list
+15 COMPILE  line 19: cannot find symbol   symbol:   variable Frags   A reorderable list

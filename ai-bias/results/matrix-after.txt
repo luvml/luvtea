@@ -1,0 +1,31 @@
+== min3-tasks.txt: 15 of 25
+06 COMPILE  line 19: cannot find symbol   symbol:   method getKey()   A log
+10 WRONG  FAIL tick is 0 after 8 tenths  PAGE ERRORS (browser error text omitted)
+11 COMPILE  line 23: no suitable method found for ul(java.lang.Object[])     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A to-do list
+12 COMPILE  line 22: no suitable method found for ul(java.lang.Object[])     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A filtered list
+13 COMPILE  line 19: no suitable method found for ul(java.lang.Object[])     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A sorted list
+15 COMPILE  line 18: no suitable method found for ul(java.lang.Object[])     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A reorderable list
+16 COMPILE  line 24: no suitable method found for div(java.lang.Object[])     method luvml.E.div(java.lang.CharSequence...) is not applicable   A login form
+17 COMPILE  line 23: no suitable method found for div(java.lang.Object[])     method luvml.E.div(java.lang.CharSequence...) is not applicable   A search form
+21 COMPILE  line 17: cannot find symbol   symbol:   method getOffsetX()   Dots on a canvas
+24 WRONG  FAIL expected "x=1" got ""  PAGE ERRORS (browser error text omitted)
+== min4-tasks.txt: 20 of 25
+06 COMPILE  line 28: cannot find symbol   symbol:   variable Frags   A log
+11 COMPILE  line 25: cannot find symbol   symbol:   variable Frags   A to-do list
+12 COMPILE  line 26: cannot find symbol   symbol:   variable Frags   A filtered list
+13 COMPILE  line 17: cannot find symbol   symbol:   variable Frags   A sorted list
+15 COMPILE  line 19: cannot find symbol   symbol:   variable Frags   A reorderable list
+== gui3-tasks.txt: 25 of 25
+== gui4-tasks.txt: 24 of 25
+21 COMPILE  line 25: incompatible types: java.lang.Object cannot be converted to org.teavm.jso.JSObject   Dots on a canvas
+== per task (. right, C compile, B build, W wrong, M missing)
+06 C C . .   A log
+10 W . . .   A ticker
+11 C C . .   A to-do list
+12 C C . .   A filtered list
+13 C C . .   A sorted list
+15 C C . .   A reorderable list
+16 C . . .   A login form
+17 C . . .   A search form
+21 C . . C   Dots on a canvas
+24 W . . .   A JavaScript callback

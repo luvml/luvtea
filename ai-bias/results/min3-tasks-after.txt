@@ -1,0 +1,11 @@
+== min3-tasks.txt: 15 of 25
+06 COMPILE  line 19: cannot find symbol   symbol:   method getKey()   A log
+10 WRONG  FAIL tick is 0 after 8 tenths  PAGE ERRORS (browser error text omitted)
+11 COMPILE  line 23: no suitable method found for ul(java.lang.Object[])     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A to-do list
+12 COMPILE  line 22: no suitable method found for ul(java.lang.Object[])     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A filtered list
+13 COMPILE  line 19: no suitable method found for ul(java.lang.Object[])     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A sorted list
+15 COMPILE  line 18: no suitable method found for ul(java.lang.Object[])     method luvml.E.ul(java.lang.CharSequence...) is not applicable   A reorderable list
+16 COMPILE  line 24: no suitable method found for div(java.lang.Object[])     method luvml.E.div(java.lang.CharSequence...) is not applicable   A login form
+17 COMPILE  line 23: no suitable method found for div(java.lang.Object[])     method luvml.E.div(java.lang.CharSequence...) is not applicable   A search form
+21 COMPILE  line 17: cannot find symbol   symbol:   method getOffsetX()   Dots on a canvas
+24 WRONG  FAIL expected "x=1" got ""  PAGE ERRORS (browser error text omitted)

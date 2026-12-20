@@ -1,0 +1,9 @@
+== gui1-tasks.txt: 17 of 25
+06 COMPILE  line 30: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A log
+11 COMPILE  line 26: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A to-do list
+12 COMPILE  line 19: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A filtered list
+13 COMPILE  line 24: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A sorted list
+15 COMPILE  line 17: no suitable method found for ul(luvml.HtmlAttribute,java.util.stream.Stream<java.lang.Object>)   A reorderable list
+16 WRONG  FAIL enabled without password   A login form
+21 COMPILE  line 22: incompatible types: java.lang.Object cannot be converted to org.teavm.jso.JSObject   Dots on a canvas
+25 COMPILE  line 16: cannot find symbol   A JavaScript class

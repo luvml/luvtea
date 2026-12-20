@@ -1,0 +1,8 @@
+== gui2-tasks.txt: 18 of 25
+06 COMPILE  line 25: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A log
+11 COMPILE  line 25: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A to-do list
+12 COMPILE  line 20: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A filtered list
+13 COMPILE  line 22: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A sorted list
+15 COMPILE  line 17: no suitable method found for ul(luvml.HtmlAttribute,java.util.List<luvml.element.BlockContainerElement>)   A reorderable list
+16 WRONG  FAIL enabled without password   A login form
+25 WRONG  FAIL expected "0/10" got ""   A JavaScript class

@@ -1,0 +1,7 @@
+== min2-tasks.txt: 19 of 25
+06 COMPILE  line 28: cannot find symbol   A log
+11 COMPILE  line 24: cannot find symbol   A to-do list
+12 COMPILE  line 26: cannot find symbol   A filtered list
+13 COMPILE  line 24: cannot find symbol   A sorted list
+15 COMPILE  line 19: cannot find symbol   A reorderable list
+25 WRONG  FAIL expected "3/10" got ""   A JavaScript class

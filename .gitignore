@@ -105,3 +105,7 @@ CLAUDE.md
 test-logs
 # PRP folder - may carry user-internal notes and paths, keep out of the public repo
 prp/
+
+# ai-bias: transcripts and logs of the model runs are not kept
+ai-bias/answers/*.jsonl
+ai-bias/answers/*.err

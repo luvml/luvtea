@@ -1,0 +1,50 @@
+== 26
+int n; boolean run; App app;
+Frag_I<?> view() { return div(p(id("t"), "" + n), button(id("sw"), onclick(() -> run = !run), run ? "Stop" : "Start")); }
+public static void main(String[] a) { var t = new T26(); t.app = App.mount(Window.current().getDocument().getElementById("app"), t::view); Window.current().setInterval(() -> { if (t.run) t.app.update(() -> t.n++); }, 100); }
+== 27
+int open;
+Frag_I<?> view() { var kids = frags(); for (var i = 1; i <= 3; i++) { int k = i; kids.____(button(id("h" + k), onclick(() -> open = open == k ? 0 : k), "h" + k)); if (open == k) kids.____(p(id("b" + k), "body " + k)); } return div(kids); }
+public static void main(String[] a) { var t = new T27(); App.mount(Window.current().getDocument().getElementById("app"), t::view); }
+== 28
+boolean b;
+Frag_I<?> view() { return div(button(id("ta"), if_(!b, () -> class_("active")), onclick(() -> b = false), "A"), button(id("tb"), if_(b, () -> class_("active")), onclick(() -> b = true), "B"), div(id("panel"), b ? "Tab B" : "Tab A")); }
+public static void main(String[] a) { var t = new T28(); App.mount(Window.current().getDocument().getElementById("app"), t::view); }
+== 29
+int v = 5;
+Frag_I<?> view() { return div(button(id("minus"), if_(v <= 0, () -> disabled()), onclick(() -> v--), "-"), p(id("v"), "" + v), button(id("plus"), if_(v >= 10, () -> disabled()), onclick(() -> v++), "+")); }
+public static void main(String[] a) { var t = new T29(); App.mount(Window.current().getDocument().getElementById("app"), t::view); }
+== 30
+String co = "Fr", city = "Paris";
+Frag_I<?> view() { var cities = co.equals("Fr") ? List.of("Paris", "Lyon") : List.of("Berlin", "Bonn"); var opts = frags(); for (var c : cities) opts.____(option(id("o" + c), value(c), if_(c.equals(city), () -> selected()), c)); return div(select(id("co"), onchange(e -> { co = e.value(); city = co.equals("Fr") ? "Paris" : "Berlin"; }), option(id("oFr"), value("Fr"), if_(co.equals("Fr"), () -> selected()), "Fr"), option(id("oDe"), value("De"), if_(co.equals("De"), () -> selected()), "De")), select(id("ci"), onchange(e -> city = e.value()), opts), p(id("pick"), city + ", " + co)); }
+public static void main(String[] a) { var t = new T30(); App.mount(Window.current().getDocument().getElementById("app"), t::view); }
+== 31
+import luvml.Ref;
+import org.teavm.jso.canvas.CanvasRenderingContext2D;
+String w = "0", note = ""; Ref<HTMLCanvasElement> cv = new Ref<>();
+Frag_I<?> view() { return div(canvas(id("cv"), ref(cv), width("120"), height("60")), input(id("w"), typeText(), oninput(e -> w = e.value())), button(id("paint"), onclick(() -> { var c = (CanvasRenderingContext2D) cv.get().getContext("2d"); c.setFillStyle("blue"); c.fillRect(0, 0, Double.parseDouble(w), 10); }), "paint"), input(id("note"), typeText(), oninput(e -> note = e.value())), p(id("echo"), note)); }
+public static void main(String[] a) { var t = new T31(); App.mount(Window.current().getDocument().getElementById("app"), t::view); }
+== 32
+import org.teavm.jso.JSBody;
+@JSBody(params = {"k"}, script = "return store.get(k);") static native String get(String k);
+String k = "", val = "";
+Frag_I<?> view() { return div(input(id("k"), typeText(), oninput(e -> k = e.value())), button(id("load"), onclick(() -> { var s = get(k); val = "Value: " + (s == null ? "none" : s); }), "load"), p(id("val"), val)); }
+public static void main(String[] a) { var t = new T32(); App.mount(Window.current().getDocument().getElementById("app"), t::view); }
+== 33
+import luvml.Ref;
+import org.teavm.jso.JSObject;
+@JSBody(params = {"p"}, script = "var m = new Meter(p); m.setLevel(50); return m;") static native JSObject meter(HTMLElement p);
+@JSBody(params = {"m"}, script = "m.destroy();") static native void destroy(JSObject m);
+boolean show; Ref<HTMLElement> box = new Ref<>(); JSObject m;
+Frag_I<?> view() { return div(input(id("show"), typeCheckbox(), onchange(e -> { show = e.checked(); if (!show) destroy(m); })), div(id("mbox"), ref(box), if_(show, () -> luvtea.Lifecycle.onmount(() -> m = meter(box.get()))))); }
+public static void main(String[] a) { var t = new T33(); App.mount(Window.current().getDocument().getElementById("app"), t::view); }
+== 34
+record Item(String name, String cat) {}
+String cat = "all"; List<Item> items = List.of(new Item("apple", "fruit"), new Item("pear", "fruit"), new Item("leek", "veg"), new Item("kale", "veg"), new Item("plum", "fruit"));
+Frag_I<?> view() { var rows = frags(); var n = 0; for (var i : items) if (cat.equals("all") || i.cat().equals(cat)) { rows.____(li(id("i" + i.name()), i.name())); n++; } return div(select(id("cat"), onchange(e -> cat = e.value()), option(value("all"), "all"), option(value("fruit"), "fruit"), option(value("veg"), "veg")), ul(id("l"), rows), p(id("count"), n + " items")); }
+public static void main(String[] a) { var t = new T34(); App.mount(Window.current().getDocument().getElementById("app"), t::view); }
+== 35
+String c = "3"; App app;
+Frag_I<?> view() { return div(p(id("c"), c), button(id("go"), onclick(() -> { c = "3"; tick(); }), "go")); }
+void tick() { Window.current().setTimeout(() -> app.update(() -> { if (c.equals("Done")) return; var n = Integer.parseInt(c) - 1; c = n <= 0 ? "Done" : "" + n; if (n > 0) tick(); }), 100); }
+public static void main(String[] a) { var t = new T35(); t.app = App.mount(Window.current().getDocument().getElementById("app"), t::view); }

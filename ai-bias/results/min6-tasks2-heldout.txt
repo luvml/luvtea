@@ -1,0 +1,2 @@
+== min6-tasks2.txt: 9 of 10
+33 COMPILE  line 26: cannot find symbol   symbol:   method type_(java.lang.String)   A JavaScript widget with a life
